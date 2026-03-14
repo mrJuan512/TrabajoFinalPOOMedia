@@ -1,0 +1,2 @@
+# requirements.txt para Library System Django Project
+Django==6.0.3

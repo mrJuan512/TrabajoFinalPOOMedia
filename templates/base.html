@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Library{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        {% if user.is_authenticated %}
+            <p>Hello {{ user.username }}</p>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+
+            {% if user.is_staff %}
+            | <a href="{% url 'book_create' %}">Add Book</a>
+            {% endif %}
+
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+        {% endif %}
+        | <a href="{% url 'book_list' %}">Catalog</a>
+        | <a href="{% url 'my_loans' %}">My Loans</a>
+    </header>
+    <hr>
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+    <footer>
+        <hr>
+        <p>&copy; 2026 My Library</p>
+    </footer>
+</body>
+</html>

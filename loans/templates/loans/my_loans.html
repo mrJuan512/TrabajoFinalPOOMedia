@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}My Loans{% endblock %}
+
+{% block content %}
+
+<h1>My Loans</h1>
+
+{% if loans %}
+
+<ul>
+  {% for loan in loans %}
+  <li>
+    <strong>{{ loan.book.title }}</strong><br>
+    Due date: {{ loan.due_date }}<br>
+    Status: {% if loan.is_active %} Active {% else %} Returned {% endif %}
+
+    {% if loan.fine %}
+    <p class="fine">Returned late<br>Fine: {{ loan.fine.fine_amount }}</p>
+    {% endif %}
+
+    {% if loan.is_active %}
+    <form method="post" action="{% url 'return_book' loan.id %}">
+      {% csrf_token %}
+      <button type="submit">Return Book</button>
+    </form>
+    {% endif %}
+  </li>
+  <hr>
+  {% endfor %}
+</ul>
+
+{% else %}
+<p>You have no loans currently.</p>
+{% endif %}
+
+<a href="{% url 'book_list' %}">Back to catalog</a>
+
+{% endblock %}

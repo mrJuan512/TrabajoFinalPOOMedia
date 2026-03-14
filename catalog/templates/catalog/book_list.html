@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Library Catalog{% endblock %}
+
+{% block content %}
+
+<h1>Library Catalog</h1>
+
+<!-- Formulario de búsqueda -->
+<form method="GET">
+  <input
+    type="text"
+    name="q"
+    value="{{ request.GET.q }}"
+    placeholder="Search book or author"
+  />
+  <button type="submit">Search</button>
+</form>
+
+<hr />
+
+<!-- Lista de libros -->
+{% for book in books %}
+
+<h3>
+  <a href="{% url 'book_detail' book.id %}">{{ book.title }}</a>
+</h3>
+
+<p>Author: {{ book.author.name }}</p>
+<p>ISBN: {{ book.isbn }}</p>
+<p>Status: {% if book.is_available %} Available {% else %} Loaned {% endif %}</p>
+
+<!-- Botón de préstamo solo si está disponible y el usuario está autenticado -->
+{% if user.is_authenticated and book.is_available %}
+<form method="post" action="{% url 'borrow_book' book.id %}">
+  {% csrf_token %}
+  <button type="submit">Borrow</button>
+</form>
+{% endif %}
+
+<hr />
+
+{% endfor %}
+
+<!-- Paginación -->
+<div>
+  {% if books.has_previous %}
+    <a href="?page={{ books.previous_page_number }}">Previous</a>
+  {% endif %}
+
+  <span>Page {{ books.number }} of {{ books.paginator.num_pages }}</span>
+
+  {% if books.has_next %}
+    <a href="?page={{ books.next_page_number }}">Next</a>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+# Entorno virtual
+venv/
+.env
+
+# Base de datos
+db.sqlite3
+
+
+# Archivos de Python compilados
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Archivos de Django
+*.log
+local_settings.py
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de VSCode / editores
+.vscode/
+.idea/
+
+# Archivos de migraciones compilados
+*/migrations/__pycache__/
+
+# Archivos de tests temporales
+.coverage
+htmlcov/
+
+# Archivos de entorno
+.env

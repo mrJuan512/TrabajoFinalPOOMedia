@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+
+<h1>{{ book.title }}</h1>
+
+<p><strong>Author:</strong> {{ book.author.name }}</p>
+<p><strong>ISBN:</strong> {{ book.isbn }}</p>
+
+<p>
+  <strong>Status:</strong>
+  {% if book.is_available %} Available {% else %} Loaned {% endif %}
+</p>
+
+{% if last_loan %}
+<p><strong>Last loan:</strong> {{ last_loan.start_date }}</p>
+{% else %}
+<p>No loans yet</p>
+{% endif %}
+
+{% if user.is_authenticated and book.is_available %}
+<form method="post" action="{% url 'borrow_book' book.id %}">
+  {% csrf_token %}
+  <button type="submit">Borrow Book</button>
+</form>
+{% endif %}
+
+<a href="{% url 'book_list' %}">Back to catalog</a>
+
+{% if user.is_staff %}
+  <a href="{% url 'edit_book' book.id %}">Edit Book</a> |
+  <a href="{% url 'delete_book' book.id %}">Delete Book</a>
+{% endif %}
+
+{% endblock %}
